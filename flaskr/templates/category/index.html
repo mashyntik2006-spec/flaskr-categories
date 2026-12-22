@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Categories{% endblock %}</h1>
+  <a class="action" href="{{ url_for('category.create') }}">New</a>
+{% endblock %}
+
+{% block content %}
+  {% if categories %}
+    <table class="category-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Posts</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cat in categories %}
+          <tr>
+            <td>{{ cat['name'] }}</td>
+            <td>{{ cat['post_count'] }}</td>
+            <td class="actions">
+              <a href="{{ url_for('category.rename', id=cat['id']) }}">Rename</a>
+              {% if cat['post_count'] == 0 %}
+                <form action="{{ url_for('category.delete', id=cat['id']) }}"
+                      method="post" style="display:inline">
+                  <button type="submit" class="link danger"
+                          onclick="return confirm('Delete «{{ cat['name'] }}»?');">
+                    Delete
+                  </button>
+                </form>
+              {% else %}
+                <span class="muted" title="Cannot delete: posts are linked">Delete</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No categories yet. <a href="{{ url_for('category.create') }}">Create one</a>.</p>
+  {% endif %}
+{% endblock %}
